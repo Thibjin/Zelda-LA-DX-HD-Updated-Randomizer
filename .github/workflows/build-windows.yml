@@ -23,9 +23,9 @@ jobs:
       - name: Build Game
         shell: pwsh
         run: |
-          $csproj = "ladxhd_game_source_code/ProjectZ.Desktop/ProjectZ.Desktop.csproj"
-          (Get-Content $csproj) -replace '<MonoGameContentReference[^>]*/>', '' | Set-Content $csproj
-          dotnet publish $csproj -c Release -f net8.0-windows -r win-x64 --self-contained false -o build_output/Game
+          New-Item -ItemType Directory -Force -Path "ladxhd_game_source_code/ProjectZ.Core/Content" | Out-Null
+          Set-Content -Path "ladxhd_game_source_code/ProjectZ.Core/Content/Content.mgcb" -Value "/platform:Windows`n/config:`n/profile:Reach`n/compress:False`n"
+          dotnet publish ladxhd_game_source_code/ProjectZ.Desktop/ProjectZ.Desktop.csproj -c Release -f net8.0-windows -r win-x64 --self-contained false -o build_output/Game
 
       - uses: actions/upload-artifact@v4
         with:
