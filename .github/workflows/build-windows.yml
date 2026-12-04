@@ -21,7 +21,7 @@ jobs:
           & $msbuild ladxhd_patcher_source_code/LADXHD_Patcher.sln /t:Restore,Build /p:Configuration=Release /p:OutputPath=../build_output/Patcher/
 
       - name: Build Game
-        run: dotnet publish ladxhd_game_source_code/ProjectZ.Desktop/ProjectZ.Desktop.csproj -c Release -f net8.0-windows -r win-x64 --self-contained false /p:BuildContent=false -o build_output/Game
+        run: dotnet publish ladxhd_game_source_code/ProjectZ.Desktop/ProjectZ.Desktop.csproj -c Release -f net8.0-windows -r win-x64 --self-contained false /p:EnableMGCBItems=false /p:BuildContent=false -o build_output/Game
 
       - uses: actions/upload-artifact@v4
         with:
