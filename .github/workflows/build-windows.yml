@@ -8,14 +8,21 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2
-      - uses: actions/setup-dotnet@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+
       - name: Build Patcher
-        run: msbuild ladxhd_patcher_source_code/LADXHD_Patcher.sln /t:Restore,Build /p:Configuration=Release /p:OutputPath=../build_output/Patcher/
+        shell: pwsh
+        run: |
+          $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
+          & $msbuild ladxhd_patcher_source_code/LADXHD_Patcher.sln /t:Restore,Build /p:Configuration=Release /p:OutputPath=../build_output/Patcher/
+
       - name: Build Game
         run: dotnet publish ladxhd_game_source_code/ProjectZ.Desktop/ProjectZ.Desktop.csproj -c Release -r win-x64 --self-contained false -o build_output/Game
+
       - uses: actions/upload-artifact@v4
         with:
           name: Zelda-Randomizer-Windows
